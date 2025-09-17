@@ -1,18 +1,17 @@
-from flask import Flask
+from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-@app.route('/')
+@app.route("/")
 def index():
-    return "Welcome to the Mailer Service!"
+    return "Mailer service is awake 🚀"
 
-@app.route('/james')
-def james():
-    return "Hello, James!"
-
-@app.route('/ping')
+@app.route("/ping")
 def ping():
-    return {"status": "ok" }
+    return jsonify(status="ok")
 
-if __name__ == '__main__':
-    app.run(debug=True)
+@app.route("/send", methods=["POST"])
+def send():
+    data = request.get_json(force=True)          # force=True → no Content-Type needed while testing
+    print("Incoming payload:", data)             # we’ll remove this later
+    return jsonify(ok=True, echo=data)           # echo back what we got
